@@ -4,47 +4,48 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>FantaC — Music is evolving. Fans are taking control.</title>
-    <meta
-      name="description"
-      content="FantaC is a new music platform where fans connect, join camps, and support artists. Join the waitlist."
-    />
+    <meta name="description" content="FantaC is a new music platform where fans connect, join camps, and support artists. Join the waitlist." />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="./styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css">
   </head>
   <body>
     <header class="site-header" id="siteHeader">
       <nav class="container nav">
         <a href="#" class="brand">
-          <span class="brand-icon">F</span>
-          <span class="brand-text">Fanta<span class="grad-text">C</span></span>
+          <img src="img/logo.png" alt="">
         </a>
-        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
           <span></span><span></span><span></span>
         </button>
         <ul class="nav-links">
-          <li><a href="#features">Features</a></li>
+          <li><a href="#features">About Us</a></li>
           <li><a href="#camps">Camps</a></li>
           <li><a href="#for-artists">For Artists</a></li>
-          <li><a href="#blog">Blog</a></li>
-          <li><a href="#about-us">About Us</a></li>
-          <li><a href="#roadmap">Roadmap</a></li>
+          <li><a href="#form">Join the movement</a></li>
         </ul>
       </nav>
-      <div class="container mobile-menu" id="mobileMenu">
-        <a href="#features">Features</a>
-        <a href="#camps">Camps</a>
-        <a href="#for-artists">For Artists</a>
-        <a href="#blog">Blog</a>
-        <a href="#about-us">About Us</a>
-        <a href="#roadmap">Roadmap</a>
-      </div>
     </header>
+
+    <div class="mobile-nav-scrim" id="mobileNavScrim"></div>
+
+    <ul class="mobile-menu" id="mobileMenu" role="navigation">
+      <li class="mobile-menu-top">
+        <a href="#" class="brand">
+          <img src="img/logo.png" alt="">
+        </a>
+        <button class="mobile-menu-close" id="mobileMenuClose" aria-label="Close menu">✕</button>
+      </li>
+      <li><a href="#features" class="mobile-nav-link">About Us</a></li>
+      <li><a href="#camps" class="mobile-nav-link">Camps</a></li>
+      <li><a href="#for-artists" class="mobile-nav-link">For Artists</a></li>
+      <li><a href="#form" class="mobile-nav-link">Join the movement</a></li>
+      <li class="mobile-menu-footer">
+        <a href="#form" class="mobile-join-btn mobile-nav-link">Join Waitlist →</a>
+      </li>
+    </ul>
 
     <main>
       <section class="hero">
@@ -55,10 +56,7 @@
           <div>
             <div class="pill">The new home of music &amp; fans</div>
             <h1>Music is evolving.<br />Fans are taking <span class="grad-text">control</span>.</h1>
-            <p>
-              FantaC is a new music platform where fans connect, join camps, and support the artists they love — all
-              in one place.
-            </p>
+            <p>We're building FantaC — where artists own their fanbase and fans go from followers to members. We're not live yet. But we want to hear from you first.</p>
             <form class="email-capture">
               <input type="email" required placeholder="your@email.com" />
               <button type="submit">Join the waitlist</button>
@@ -66,18 +64,10 @@
             <div class="joined">Joined by 50,000+ fans this week</div>
           </div>
           <div class="phones">
-            <img class="phone p1 slow" src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Music feed mockup" />
-            <img class="phone p2" src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80" alt="FantaC home mockup" />
-            <img class="phone p3 alt" src="https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=800&q=80" alt="Artist profile mockup" />
+            <img class="phone p1 slow" src="img/hero_fan-removebg-preview.png" alt="Music feed mockup" />
+            <img class="phone p2" src="img/hero_artist-rbg.png" alt="FantaC home mockup" />
           </div>
         </div>
-      </section>
-
-      <section class="container stats">
-        <article><h3>1M+</h3><p>Active Fans</p></article>
-        <article><h3>100M+</h3><p>Streams</p></article>
-        <article><h3>10K+</h3><p>Music Camps</p></article>
-        <article><h3>50K+</h3><p>Top Campers</p></article>
       </section>
 
       <section id="features" class="section container">
@@ -85,28 +75,28 @@
         <h2>Music is just the <span class="grad-text">beginning</span>.</h2>
         <p class="section-copy">Fans don't just listen anymore — they belong, connect, and support.</p>
         <div class="cards three">
-          <article class="card reveal">
+          <article class="card">
             <h3>Stream</h3>
             <p>Millions of songs, albums and playlists. New music discovered daily.</p>
             <div class="card-two-phones">
-              <img class="card-phone" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="Stream preview 1" />
-              <img class="card-phone" src="https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=800&q=80" alt="Stream preview 2" />
+              <img class="card-phone" src="img/stream-rbg (1).png" alt="Stream preview 1" />
+              <img class="card-phone" src="img/stream-rbg (2).png" alt="Stream preview 2" />
             </div>
           </article>
-          <article class="card reveal">
+          <article class="card">
             <h3>Join Camps</h3>
             <p>Join your favorite artists' camps and connect with real fans.</p>
             <div class="card-two-phones">
-              <img class="card-phone" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80" alt="Join camps preview 1" />
-              <img class="card-phone" src="https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=800&q=80" alt="Join camps preview 2" />
+              <img class="card-phone" src="img/Camps-rbg.png" alt="Join camps preview 1" />
+              <img class="card-phone" src="img/Camps-rbg (2).png" alt="Join camps preview 2" />
             </div>
           </article>
-          <article class="card reveal">
+          <article class="card">
             <h3>Support</h3>
             <p>Support artists directly and earn points, badges and recognition.</p>
             <div class="card-two-phones">
-              <img class="card-phone" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" alt="Support preview 1" />
-              <img class="card-phone" src="https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?auto=format&fit=crop&w=800&q=80" alt="Support preview 2" />
+              <img class="card-phone" src="img/socail-rbg.png" alt="Support preview 1" />
+              <img class="card-phone" src="img/socail-rbg.png" alt="Support preview 2" />
             </div>
           </article>
         </div>
@@ -115,55 +105,79 @@
       <section id="camps" class="section alt">
         <div class="container">
           <h2>Built for the <span class="grad-text">new music era</span></h2>
-          <p class="section-copy">
-            Every tool fans and artists need to build communities that actually mean something.
-          </p>
+          <p class="section-copy">Every tool fans and artists need to build communities that actually mean something.</p>
           <div class="cards four">
-            <article class="card"><h3>Social Feed</h3><p>Share moments, engage and discover what's trending in real time.</p><img class="card-phone" src="https://images.unsplash.com/photo-1487180144351-b8472da7d491?auto=format&fit=crop&w=800&q=80" alt="Social feed preview" /></article>
-            <article class="card"><h3>Camps</h3><p>Exclusive content, updates, events and conversations inside artist camps.</p><img class="card-phone" src="https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=800&q=80" alt="Camps preview" /></article>
-            <article class="card"><h3>Camperboard</h3><p>Compete, climb the ranks and become a top community member.</p><img class="card-phone" src="https://images.unsplash.com/photo-1518972559570-7cc1309f3229?auto=format&fit=crop&w=800&q=80" alt="Camperboard preview" /></article>
-            <article class="card"><h3>Support &amp; Earn</h3><p>Your support makes a real impact. Earn points and unlock exclusive perks.</p><img class="card-phone" src="https://images.unsplash.com/photo-1571330735066-03aaa9429d89?auto=format&fit=crop&w=800&q=80" alt="Support and earn preview" /></article>
+            <article class="card"><h3>Social Feed</h3><p>Share moments, engage and discover what's trending in real time.</p><img class="card-phone" src="img/feed.png" alt="Social feed preview" /></article>
+            <article class="card"><h3>Camperboard</h3><p>Compete, climb the ranks and become a top community member.</p><img class="card-phone" src="img/Camps-rbg.png" alt="Camperboard preview" /></article>
           </div>
         </div>
       </section>
 
       <section id="for-artists" class="section container two-col">
         <div class="artist-images">
-          <img src="https://images.unsplash.com/photo-1551798507-629020c81463?auto=format&fit=crop&w=1200&q=80" alt="Artist dashboard" />
-          <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=800&q=80" alt="Artist portrait" />
+          <img src="img/logo.png" alt="Artist dashboard" style="border-radius: 0.5em;"/>
+          <img src="img/forartist-rbg.png" alt="Artist portrait" class="img2"/>
         </div>
         <div>
           <span class="eyebrow">FOR ARTISTS</span>
           <h2>Built for artists to <span class="grad-text">earn more</span></h2>
-          <p class="section-copy">
-            FantaC turns passive listeners into active supporters — and gives you the tools to grow a real, durable
-            audience.
-          </p>
           <ul class="checks">
-            <li><strong>Direct fan support</strong> Earn from the people who actually care about your music.</li>
-            <li><strong>Audience insights</strong> Understand who your fans are, where they listen, and what moves them.</li>
-            <li><strong>Community building</strong> Run a real camp — events, drops, exclusive content, real conversations.</li>
+            <li style="font-size: 0.8em;"><strong>Artist Frustration </strong> - You don't own your audience — Instagram and TikTok do <br> - Reach has collapsed. Your fans barely see your posts. <br>- You have no idea who your real top fans actually are <br>- Monetisation requires labels, promoters, and middlemen taking cuts <br>- You build the fanbase. The platform owns the relationship.</li>
+            <li style="font-size: 0.8em;"><strong>FantaC Advantage</strong> - Own your fanbase directly — not borrowed followers. <br>- Reach your fans without fighting algorithms. <br>- Identify and reward your biggest supporters. <br>- Monetise directly through subscriptions, drops, livestreams, and exclusives. <br>- Keep more of your earnings with no middlemen. <br>- Build a real community, not just vanity numbers. <br>- Control your audience, content, and revenue in one platform. <br>- Turn casual listeners into loyal superfans.</li>
           </ul>
+          <h2>Apply now to secure your verified page.<br>
+            <span class="grad-text" style="font-size:0.5em;">We're onboarding a limited number of artists in our first wave.</span></h2>
         </div>
       </section>
 
-      <section class="section final">
+      <section class="section final" id="form">
         <div class="embers" id="finalEmbers"></div>
         <div class="container two-col">
           <div>
             <h2>Ready to experience music <span class="grad-text">differently?</span></h2>
             <p class="section-copy">Join millions of fans and artists on FantaC. Be part of the movement.</p>
-            <form class="email-capture">
-              <input type="email" required placeholder="your@email.com" />
-              <button type="submit">Join the Waitlist</button>
+            <div class="form-switch" role="tablist">
+              <button type="button" class="switch-btn active" id="fanBtn" data-target="fanForm" aria-selected="true">Fan</button>
+              <button type="button" class="switch-btn" id="artistBtn" data-target="artistForm" aria-selected="false">Artist</button>
+            </div>
+            <form class="waitlist-form" id="fanForm">
+              <div class="form-grid">
+                <label>Full Name<input type="text" name="fullName" required /></label>
+                <label>Email<input type="email" name="email" required /></label>
+                <label>Country<input type="text" name="country" required /></label>
+                <label>Favorite Artist<input type="text" name="favoriteArtist" required /></label>
+              </div>
+              <button type="submit" class="waitlist-submit">Join as Fan</button>
+            </form>
+            <form class="waitlist-form hidden" id="artistForm">
+              <div class="form-grid">
+                <label>Stage Name<input type="text" name="stageName" required /></label>
+                <label>Preferred Handle<input type="text" name="handle" required /></label>
+                <label>Email<input type="email" name="email" required /></label>
+                <label>Country<input type="text" name="country" required /></label>
+                <label>Genre<input type="text" name="genre" required /></label>
+              </div>
+              <button type="submit" class="waitlist-submit">Join as Artist</button>
             </form>
           </div>
           <div class="phones final-phones">
-            <img class="phone p1 slow" src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" alt="FantaC mockup" />
-            <img class="phone p2" src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="FantaC mockup" />
-            <img class="phone p3 alt" src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=800&q=80" alt="FantaC mockup" />
+            <img class="phone p1 slow" src="img/hero_artist-rbg.png" alt="FantaC mockup" />
+            <img class="phone p2" src="img/hero_fan-removebg-preview.png" alt="FantaC mockup" />
           </div>
         </div>
+      </section>
+
+      <section class="section container survey-section" id="survey">
+        <span class="eyebrow">FOR FANS</span>
+        <h2>What frustrates you most about being a fan today?</h2>
+        <form class="survey-form" id="fanSurveyForm">
+          <label class="survey-option"><input type="radio" name="fanPainPoint" value="I feel invisible to the artist I love" required /><span>I feel invisible to the artist I love</span></label>
+          <label class="survey-option"><input type="radio" name="fanPainPoint" value="I always miss ticket sales and announcements" /><span>I always miss ticket sales and announcements</span></label>
+          <label class="survey-option"><input type="radio" name="fanPainPoint" value="My loyalty means nothing - no rewards for showing up" /><span>My loyalty means nothing - no rewards for showing up</span></label>
+          <label class="survey-option"><input type="radio" name="fanPainPoint" value="The fan community is scattered and hard to find" /><span>The fan community is scattered and hard to find</span></label>
+          <label class="survey-option"><input type="radio" name="fanPainPoint" value="I never get exclusive or behind-the-scenes content" /><span>I never get exclusive or behind-the-scenes content</span></label>
+          <button type="submit" class="waitlist-submit">Submit Survey</button>
+        </form>
       </section>
     </main>
 
@@ -199,6 +213,194 @@
         </div>
       </div>
     </footer>
-    <script src="./script.js"></script>
+
+    <!-- Supabase SDK — must load before our script -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+    (function () {
+      'use strict';
+
+      var SUPABASE_URL      = 'https://nqzlqpqtmaabmkogjwhk.supabase.co';
+      var SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im5xemxxcHF0bWFhYm1rb2dqd2hrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxNzgzMjEsImV4cCI6MjA5Mzc1NDMyMX0.f3tnx2CGdt909zJQ0_IllxkvJytHXHYxH5gg6nhOky8';
+
+      var supabaseClient = null;
+      try {
+        supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+      } catch (err) {
+        console.warn('Supabase failed to initialise:', err);
+      }
+
+      function showMessage(msg) { alert(msg); }
+
+      async function dbInsert(table, payload) {
+        if (!supabaseClient) { showMessage('DB not ready. Please try again.'); return false; }
+        var result = await supabaseClient.from(table).insert([payload]);
+        if (result.error) {
+          console.error('Insert error:', result.error);
+          showMessage('Something went wrong: ' + result.error.message);
+          return false;
+        }
+        return true;
+      }
+
+      // ── HEADER SCROLL ──
+      var header = document.getElementById('siteHeader');
+      function toggleHeader() { header.classList.toggle('scrolled', window.scrollY > 12); }
+      toggleHeader();
+      window.addEventListener('scroll', toggleHeader, { passive: true });
+
+      // ── MOBILE MENU ──
+      var menuToggle   = document.getElementById('menuToggle');
+      var mobileMenu   = document.getElementById('mobileMenu');
+      var mobileScrim  = document.getElementById('mobileNavScrim');
+      var menuCloseBtn = document.getElementById('mobileMenuClose');
+
+      function openMobileMenu() {
+        mobileMenu.classList.add('open'); mobileScrim.classList.add('open');
+        menuToggle.classList.add('is-open'); menuToggle.setAttribute('aria-expanded', 'true');
+        document.body.style.overflow = 'hidden';
+      }
+      function closeMobileMenu() {
+        mobileMenu.classList.remove('open'); mobileScrim.classList.remove('open');
+        menuToggle.classList.remove('is-open'); menuToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      }
+
+      menuToggle.addEventListener('click', function () {
+        mobileMenu.classList.contains('open') ? closeMobileMenu() : openMobileMenu();
+      });
+      menuCloseBtn.addEventListener('click', closeMobileMenu);
+      mobileScrim.addEventListener('click', closeMobileMenu);
+      document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+        link.addEventListener('click', closeMobileMenu);
+      });
+
+      // ── FAN / ARTIST FORM TOGGLE ──
+      var fanBtn     = document.getElementById('fanBtn');
+      var artistBtn  = document.getElementById('artistBtn');
+      var fanForm    = document.getElementById('fanForm');
+      var artistForm = document.getElementById('artistForm');
+
+      function showForm(type) {
+        var isFan = type === 'fan';
+        fanBtn.classList.toggle('active', isFan);
+        artistBtn.classList.toggle('active', !isFan);
+        fanBtn.setAttribute('aria-selected', String(isFan));
+        artistBtn.setAttribute('aria-selected', String(!isFan));
+        fanForm.classList.toggle('hidden', !isFan);
+        artistForm.classList.toggle('hidden', isFan);
+      }
+      fanBtn.addEventListener('click', function () { showForm('fan'); });
+      artistBtn.addEventListener('click', function () { showForm('artist'); });
+      showForm('fan');
+
+      // ── EMBERS ──
+      function createEmbers(id, count) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        var nodes = [];
+        for (var i = 0; i < count; i++) {
+          var size = 2 + Math.random() * 4;
+          var e = document.createElement('span');
+          e.className = 'ember';
+          e.style.cssText = 'left:' + (Math.random()*100) + '%;bottom:-' + (Math.random()*30) + 'px;width:' + size + 'px;height:' + size + 'px;animation-duration:' + (6+Math.random()*8) + 's;animation-delay:' + (Math.random()*8) + 's;--drift:' + ((Math.random()-.5)*80) + 'px';
+          nodes.push(e);
+        }
+        el.replaceChildren.apply(el, nodes);
+      }
+      createEmbers('heroEmbers', 36);
+      createEmbers('finalEmbers', 28);
+
+      // ── REVEAL ON SCROLL ──
+      var revealTargets = document.querySelectorAll('.card, .stats article, .two-col > div, .section h2, .section-copy');
+      function revealNow(el) { el.classList.add('reveal', 'visible'); }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) { revealNow(entry.target); observer.unobserve(entry.target); }
+        });
+      }, { threshold: 0.08 });
+      revealTargets.forEach(function (el) {
+        if (el.getBoundingClientRect().top < window.innerHeight - 40) { revealNow(el); }
+        else { el.classList.add('reveal'); observer.observe(el); }
+      });
+
+      // ── EMAIL CAPTURE (hero + footer) ──
+      // These only capture an email, so we insert just the email field.
+      // Make sure your `fans` table allows null for full_name, country, favorite_artist.
+      document.querySelectorAll('.email-capture').forEach(function (form) {
+        form.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var input = form.querySelector('input[type="email"]');
+          if (!input || !input.value.includes('@')) { showMessage("That email doesn't look right."); return; }
+          var btn = form.querySelector('button');
+          btn.textContent = 'Saving…'; btn.disabled = true;
+          var ok = await dbInsert('fans', { email: input.value });
+          if (ok) { showMessage("You're on the list! We'll let you know when FantaC opens."); input.value = ''; }
+          btn.textContent = 'Join the waitlist'; btn.disabled = false;
+        });
+      });
+
+      // ── FAN WAITLIST ──
+      fanForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var emailEl = fanForm.querySelector('input[type="email"]');
+        if (!emailEl || !emailEl.value.includes('@')) { showMessage("That email doesn't look right."); return; }
+        var btn = fanForm.querySelector('button[type="submit"]');
+        btn.textContent = 'Submitting…'; btn.disabled = true;
+        var data = {};
+        new FormData(fanForm).forEach(function (v, k) { data[k] = v; });
+        // ✅ Table name: 'fans'
+        var ok = await dbInsert('fans', {
+          full_name:       data.fullName,
+          email:           data.email,
+          country:         data.country,
+          favorite_artist: data.favoriteArtist
+        });
+        if (ok) { showMessage("You're on the fan waitlist! 🎉"); fanForm.reset(); }
+        btn.textContent = 'Join as Fan'; btn.disabled = false;
+      });
+
+      // ── ARTIST WAITLIST ──
+      artistForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var emailEl = artistForm.querySelector('input[type="email"]');
+        if (!emailEl || !emailEl.value.includes('@')) { showMessage("That email doesn't look right."); return; }
+        var btn = artistForm.querySelector('button[type="submit"]');
+        btn.textContent = 'Submitting…'; btn.disabled = true;
+        var data = {};
+        new FormData(artistForm).forEach(function (v, k) { data[k] = v; });
+        // ✅ FIXED: was 'artist' (singular) — now matches admin's 'artists' table
+        var ok = await dbInsert('artist', {
+          stage_name: data.stageName,
+          handle:     data.handle,
+          email:      data.email,
+          country:    data.country,
+          genre:      data.genre
+        });
+        if (ok) { showMessage("You're on the artist waitlist! 🎉"); artistForm.reset(); }
+        btn.textContent = 'Join as Artist'; btn.disabled = false;
+      });
+
+      // ── SURVEY ──
+      var surveyForm = document.getElementById('fanSurveyForm');
+      if (surveyForm) {
+        surveyForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var choice = surveyForm.querySelector('input[name="fanPainPoint"]:checked');
+          if (!choice) { showMessage('Please select one option.'); return; }
+          var btn = surveyForm.querySelector('button[type="submit"]');
+          btn.textContent = 'Submitting…'; btn.disabled = true;
+          var ok = await dbInsert('survey', { answer: choice.value });
+          if (ok) { showMessage('Survey submitted. Thank you! 🙏'); surveyForm.reset(); }
+          btn.textContent = 'Submit Survey'; btn.disabled = false;
+        });
+      }
+
+      // ── YEAR ──
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+    })();
+    </script>
   </body>
 </html>
