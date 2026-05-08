@@ -196,7 +196,7 @@ p { margin: 0; }
 .email-capture a { border: 0; color: #fff; background: linear-gradient(135deg, #ff7f2f, #ff4f00); padding: .8rem 1rem; border-radius: 999px; font-weight: 600; cursor: pointer; box-shadow: 0 0 30px rgba(255,106,26,.4); text-decoration:none;}
 .joined { margin-top: .9rem; color: var(--muted); font-size: .82rem; }
 .phones { height: 530px; position: relative; }
-.phone { position: absolute; width: 48%; border-radius: 0; border: 0; object-fit: cover; aspect-ratio: 9 / 16; animation: float 6s ease-in-out infinite; }
+.phone { position: absolute; width: 48%; border-radius: 0; border: 0; object-fit: cover; aspect-ratio: 9 / 16; animation: float 6s ease-in-out infinite; background-color: red;}
 .phone.slow { animation-duration: 9s; }
 .phone.alt { animation-name: floatAlt; animation-duration: 7s; }
 .p1 { right: 0; top: 26px; transform: rotate(6deg); }
