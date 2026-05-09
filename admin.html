@@ -553,7 +553,7 @@ let fanPage = 1;
 const PER_PAGE = 10;
 function renderFanTable(){
   const q = (document.getElementById("fanSearch")?.value||"").toLowerCase();
-  const filtered = cache.fans.filter(f=>[f.Full_name,f.email,f.country,f.favorite_artist].some(v=>(v||"").toLowerCase().includes(q)));
+  const filtered = cache.fans.filter(f=>[f.full_name,f.email,f.country,f.favorite_artist].some(v=>(v||"").toLowerCase().includes(q)));
   document.getElementById("fanTableBadge").textContent=`${filtered.length} fan${filtered.length!==1?"s":""}`;
   const total=filtered.length, totalPages=Math.max(1,Math.ceil(total/PER_PAGE));
   fanPage=Math.min(fanPage,totalPages);
@@ -565,7 +565,7 @@ function renderFanTable(){
     tbody.innerHTML=slice.map((f,i)=>`
       <tr>
         <td class="td-muted">${(fanPage-1)*PER_PAGE+i+1}</td>
-        <td><div style="display:flex;align-items:center;gap:.6rem"><div class="r-avatar fan" style="width:28px;height:28px;font-size:.7rem;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--blue-dim);color:var(--blue)">${initials(f.Full_name)}</div><span class="td-name">${esc(f.Full_name)}</span></div></td>
+        <td><div style="display:flex;align-items:center;gap:.6rem"><div class="r-avatar fan" style="width:28px;height:28px;font-size:.7rem;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--blue-dim);color:var(--blue)">${initials(f.full_name)}</div><span class="td-name">${esc(f.full_name)}</span></div></td>
         <td class="td-muted">${esc(f.email)}</td>
         <td>${esc(f.country)}</td>
         <td>${esc(f.favorite_artist)}</td>
@@ -673,7 +673,7 @@ function renderPagination(id,totalPages,current,onClick){
 function exportCSV(){
   const page=document.querySelector(".page.active").id.replace("page-","");
   let rows=[],headers=[];
-  if(page==="fans"||page==="overview"){ headers=["Full Name","Email","Country","Favorite Artist","Joined"]; rows=cache.fans.map(f=>[f.Full_name,f.email,f.country,f.favorite_artist,f.created_at]); }
+  if(page==="fans"||page==="overview"){ headers=["Full Name","Email","Country","Favorite Artist","Joined"]; rows=cache.fans.map(f=>[f.full_name,f.email,f.country,f.favorite_artist,f.created_at]); }
   else if(page==="artists"){ headers=["Stage Name","Handle","Email","Country","Genre","Joined"]; rows=cache.artists.map(a=>[a.stage_name,a.handle,a.email,a.country,a.genre,a.created_at]); }
   else if(page==="survey"){ headers=["Response","Submitted"]; rows=cache.survey.map(s=>[s.answer,s.created_at]); }
   const csv=[headers,...rows].map(r=>r.map(v=>`"${(v||"").replace(/"/g,'""')}"`).join(",")).join("\n");

@@ -208,6 +208,30 @@
       </div>
     </footer>
 
+    <!-- ── SUCCESS MODAL ── -->
+<div class="fantac-modal-backdrop" id="fantacModal">
+  <div class="fantac-modal">
+    <div class="fantac-modal-glow"></div>
+    <button class="fantac-modal-close" id="fantacModalClose">✕</button>
+    <div class="fantac-modal-icon" id="fantacModalIcon">
+      <svg viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle class="modal-circle" cx="26" cy="26" r="24" stroke="url(#og)" stroke-width="2.5"/>
+        <polyline class="modal-check" points="14,27 22,35 38,18" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="og" x1="0" y1="0" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#ff7f2f"/><stop offset="1" stop-color="#ff4f00"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+    <div class="fantac-modal-tag" id="fantacModalTag">Fan</div>
+    <h2 class="fantac-modal-title" id="fantacModalTitle">You're in!</h2>
+    <p class="fantac-modal-body" id="fantacModalBody">Welcome to the movement.</p>
+    <div class="fantac-modal-sparks" id="fantacModalSparks"></div>
+    <button class="fantac-modal-btn" id="fantacModalBtn">Done</button>
+  </div>
+</div>
+
     <!-- Supabase SDK — must load before our script -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
@@ -225,7 +249,79 @@
         console.warn('Supabase failed to initialise:', err);
       }
 
-      function showMessage(msg) { alert(msg); }
+     // ── BEAUTIFUL SUCCESS MODAL ──
+var fantacModal    = document.getElementById('fantacModal');
+var fantacModalBtn = document.getElementById('fantacModalBtn');
+var fantacModalClose = document.getElementById('fantacModalClose');
+
+function closeFantacModal() {
+  fantacModal.classList.remove('open');
+}
+fantacModalBtn.addEventListener('click', closeFantacModal);
+fantacModalClose.addEventListener('click', closeFantacModal);
+fantacModal.addEventListener('click', function(e) {
+  if (e.target === fantacModal) closeFantacModal();
+});
+
+function spawnSparks() {
+  var container = document.getElementById('fantacModalSparks');
+  container.innerHTML = '';
+  var colors = ['#ff6a1a','#ff9f4a','#ffcc88','#ff4f00'];
+  for (var i = 0; i < 18; i++) {
+    var s = document.createElement('span');
+    s.className = 'spark';
+    var angle = Math.random() * 360;
+    var dist  = 60 + Math.random() * 80;
+    s.style.setProperty('--x', (40 + Math.random() * 20) + '%');
+    s.style.setProperty('--y', (30 + Math.random() * 20) + '%');
+    s.style.setProperty('--tx', (Math.cos(angle * Math.PI/180) * dist) + 'px');
+    s.style.setProperty('--ty', (Math.sin(angle * Math.PI/180) * dist) + 'px');
+    s.style.setProperty('--dur', (0.6 + Math.random() * 0.6) + 's');
+    s.style.setProperty('--delay', (Math.random() * 0.3) + 's');
+    s.style.background = colors[Math.floor(Math.random() * colors.length)];
+    container.appendChild(s);
+  }
+}
+
+// Context configs
+var MODAL_CONFIGS = {
+  fan: {
+    tag:   'Fan Waitlist',
+    title: "You're in! 🎉",
+    body:  "Welcome to FantaC. You'll be the first to know when we go live — get ready to experience music like never before."
+  },
+  artist: {
+    tag:   'Artist Waitlist',
+    title: 'Application sent!',
+    body:  "We've received your application. We're onboarding a limited first wave — we'll reach out when your verified page is ready."
+  },
+  survey: {
+    tag:   'Survey',
+    title: 'Thanks for sharing!',
+    body:  "Your voice shapes FantaC. We're building exactly around pain points like yours — stay tuned."
+  },
+  default: {
+    tag:   'FantaC',
+    title: "You're on the list!",
+    body:  "We'll let you know as soon as FantaC opens its doors."
+  }
+};
+
+function showMessage(msg, type) {
+  var config = MODAL_CONFIGS[type] || MODAL_CONFIGS.default;
+  document.getElementById('fantacModalTag').textContent  = config.tag;
+  document.getElementById('fantacModalTitle').textContent = config.title;
+  document.getElementById('fantacModalBody').textContent  = config.body;
+
+  // Reset SVG animations by cloning
+  var icon = document.getElementById('fantacModalIcon');
+  var clone = icon.cloneNode(true);
+  icon.parentNode.replaceChild(clone, icon);
+  clone.id = 'fantacModalIcon';
+
+  spawnSparks();
+  fantacModal.classList.add('open');
+}
 
       async function dbInsert(table, payload) {
         if (!supabaseClient) { showMessage('DB not ready. Please try again.'); return false; }
@@ -330,7 +426,7 @@
           var btn = form.querySelector('button');
           btn.textContent = 'Saving…'; btn.disabled = true;
           var ok = await dbInsert('fans', { email: input.value });
-          if (ok) { showMessage("You're on the list! We'll let you know when FantaC opens."); input.value = ''; }
+          if (ok) { showMessage('', 'default'); input.value = ''; }
           btn.textContent = 'Join the waitlist'; btn.disabled = false;
         });
       });
@@ -351,7 +447,7 @@
           country:         data.country,
           favorite_artist: data.favoriteArtist
         });
-        if (ok) { showMessage("You're on the fan waitlist! 🎉"); fanForm.reset(); }
+        if (ok) { showMessage("You're on the fan waitlist! 🎉", 'fan'); fanForm.reset(); }
         btn.textContent = 'Join as Fan'; btn.disabled = false;
       });
 
@@ -372,7 +468,7 @@
           country:    data.country,
           genre:      data.genre
         });
-        if (ok) { showMessage("You're on the artist waitlist! 🎉"); artistForm.reset(); }
+        if (ok) { showMessage("You're on the artist waitlist! 🎉", 'artist'); artistForm.reset(); }
         btn.textContent = 'Join as Artist'; btn.disabled = false;
       });
 
@@ -386,7 +482,7 @@
           var btn = surveyForm.querySelector('button[type="submit"]');
           btn.textContent = 'Submitting…'; btn.disabled = true;
           var ok = await dbInsert('survey', { answer: choice.value });
-          if (ok) { showMessage('Survey submitted. Thank you! 🙏'); surveyForm.reset(); }
+          if (ok) { showMessage('Survey submitted. Thank you! 🙏', 'survey'); surveyForm.reset(); }
           btn.textContent = 'Submit Survey'; btn.disabled = false;
         });
       }
